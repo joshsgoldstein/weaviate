@@ -95,6 +95,7 @@ import (
 	modmulti2vecaws "github.com/weaviate/weaviate/modules/multi2vec-aws"
 	modbind "github.com/weaviate/weaviate/modules/multi2vec-bind"
 	modclip "github.com/weaviate/weaviate/modules/multi2vec-clip"
+	modcolpali "github.com/weaviate/weaviate/modules/multi2vec-colpali"
 	modmulti2veccohere "github.com/weaviate/weaviate/modules/multi2vec-cohere"
 	modmulti2vecgoogle "github.com/weaviate/weaviate/modules/multi2vec-google"
 	modmulti2vecjinaai "github.com/weaviate/weaviate/modules/multi2vec-jinaai"
@@ -1341,6 +1342,14 @@ func registerModules(appState *state.State) error {
 		appState.Logger.
 			WithField("action", "startup").
 			WithField("module", modclip.Name).
+			Debug("enabled module")
+	}
+
+	if _, ok := enabledModules[modcolpali.Name]; ok {
+		appState.Modules.Register(modcolpali.New())
+		appState.Logger.
+			WithField("action", "startup").
+			WithField("module", modcolpali.Name).
 			Debug("enabled module")
 	}
 
