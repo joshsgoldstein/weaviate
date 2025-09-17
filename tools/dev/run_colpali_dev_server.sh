@@ -36,6 +36,14 @@ export PROMETHEUS_MONITORING_METRIC_NAMESPACE="weaviate"
 export DISK_USE_WARNING_PERCENTAGE=95
 export DISK_USE_READONLY_PERCENTAGE=98
 
+# Performance optimizations for multi-vector operations
+export HNSW_CACHE_SIZE=1000000000  # 1GB cache for vectors
+export HNSW_EF_CONSTRUCTION=512    # Higher for better recall
+export HNSW_MAX_CONNECTIONS=64     # More connections for multi-vectors
+export WORKER_POOL_SIZE=32         # More workers for parallel processing
+export BATCH_SIZE=1000             # Larger batches for efficiency
+export VECTOR_INDEX_QUEUE_SIZE=10000
+
 # inject build info into binaries.
 GIT_REVISION=$(git rev-parse --short HEAD)
 GIT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
