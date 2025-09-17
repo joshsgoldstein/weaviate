@@ -26,11 +26,12 @@ func (v *Vectorizer) Texts(ctx context.Context, inputs []string,
 	if err != nil {
 		return nil, errors.Wrap(err, "remote client vectorize")
 	}
-	if len(inputs) != len(res.TextVectors) {
-		return nil, errors.New("inputs are not equal to vectors returned")
+	if len(inputs) == 1 {
+		// For single text input, return the multi-vector directly
+		return res.TextVectors, nil
 	}
-	// ColPali: Return individual vectors, don't combine them
-	return res.TextVectors, nil
+	// For multiple inputs, this needs proper handling
+	return nil, errors.New("multiple text inputs not yet supported for ColPali")
 }
 
 func (v *Vectorizer) getVectorizationConfig(cfg moduletools.ClassConfig) ent.VectorizationConfig {

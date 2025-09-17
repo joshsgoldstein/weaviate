@@ -63,6 +63,7 @@ func (v *Vectorizer) VectorizeImage(ctx context.Context, id, image string, cfg m
 		return nil, errors.New("empty vector")
 	}
 
+	// ColPali: For single image input, return the multi-vector directly
 	return res.ImageVectors, nil
 }
 
@@ -102,7 +103,7 @@ func (v *Vectorizer) object(ctx context.Context, object *models.Object, cfg modu
 		if err != nil {
 			return nil, err
 		}
-		// For ColPali, preserve individual vectors instead of combining
+		// For ColPali, combine multi-vectors from all modalities
 		vectors = append(vectors, res.TextVectors...)
 		vectors = append(vectors, res.ImageVectors...)
 	}

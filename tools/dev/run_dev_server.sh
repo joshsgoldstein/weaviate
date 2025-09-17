@@ -1095,6 +1095,24 @@ local-usage-s3)
         --read-timeout=600s \
         --write-timeout=600s
     ;;
+  local-colpali)
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED=true \
+      DEFAULT_VECTORIZER_MODULE=multi2vec-colpali \
+      COLPALI_INFERENCE_API="http://localhost:8585" \
+      ENABLE_MODULES="multi2vec-colpali" \
+      PERSISTENCE_DATA_PATH="./data-colpali" \
+      CLUSTER_HOSTNAME="localhost" \
+      CLUSTER_IN_LOCALHOST=true \
+      CLUSTER_GOSSIP_BIND_PORT="7100" \
+      CLUSTER_DATA_BIND_PORT="7101" \
+      RAFT_BOOTSTRAP_EXPECT=1 \
+      go_run ./cmd/weaviate-server \
+        --scheme http \
+        --host "127.0.0.1" \
+        --port 8080 \
+        --read-timeout=600s \
+        --write-timeout=600s
+    ;;
   local-prometheus)
     echo "Starting monitoring setup..."
 
